@@ -84,8 +84,8 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe = u => typeof u === "string" && u.startsWith("https://") ? u : "#";
-const TL = {"application/vnd.google-apps.document":"Docs","application/vnd.google-apps.spreadsheet":"Sheets","application/vnd.google-apps.presentation":"Slides","text/html":"HTML","application/vnd.google-apps.form":"Forms"};
-const TC = {Docs:"#dbe7fd",Sheets:"#d7f0dd",Slides:"#fdeccc",HTML:"#ece0fb",Forms:"#e6dcf7",GitHub:"#ece0fb"};
+const TL = {"application/vnd.google-apps.document":"Docs","application/vnd.google-apps.spreadsheet":"Tableurs","application/vnd.google-apps.presentation":"Diaporama","text/html":"Apps","application/vnd.google-apps.form":"Questionnaires"};
+const TC = {Docs:"#dbe7fd",Tableurs:"#d7f0dd",Diaporama:"#fdeccc",Apps:"#ece0fb",Questionnaires:"#e6dcf7",GitHub:"#ece0fb"};
 const lab = p => p.source === "github" ? "GitHub" : (TL[p.type] || "Doc");
 const fmt = t => t ? new Date(t).toLocaleDateString("fr-FR", {day:"numeric", month:"short", year:"numeric"}) : "";
 const noTab = s => String(s || "").replace(/^\s*(onglet|tab)\s*\d+\s*/i, "");

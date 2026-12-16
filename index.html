@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>c2phi Docs</title>
+<meta name="description" content="Cours, leçons et documents de philosophie de c2phi, présentés en mosaïque.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#151515,#f1f1f1);--mute:light-dark(#5f5f5f,#a9a9a9);--chip:light-dark(#efefef,#262626);--chipon:light-dark(#151515,#f1f1f1);--chiponink:light-dark(#fff,#111);--acc:#c2185b;--card:light-dark(#fff,#1c1c1c);--line:light-dark(#e3e3e3,#333);--hdr:var(--bg)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body.wall{--hdr:light-dark(rgba(255,255,255,.88),rgba(18,18,18,.88))}
+body.wall .cover{background:transparent!important;box-shadow:none}
+body.wall .pin h3,body.wall .desc,body.wall #status,body.wall .cover .txt{color:var(--wink,var(--ink))}
+body.wall .meta{color:var(--wmute,var(--mute))}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.1}
+header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:blur(8px);padding:10px 16px 6px;border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:10px;align-items:center;max-width:1600px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font:700 22px Outfit,sans-serif;white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.search{flex:1;display:flex;align-items:center;background:var(--chip);border-radius:24px;padding:0 14px;min-height:44px}
+.search input{flex:1;border:0;background:none;font-size:16px;padding:10px 6px;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;max-width:1600px;margin:0 auto;scrollbar-width:none}
+.chips button{flex:none;border:0;background:var(--chip);border-radius:20px;padding:8px 14px;font-size:14px;font-weight:500;min-height:38px}
+.chips button[aria-pressed=true]{background:var(--chipon);color:var(--chiponink)}
+main{max-width:1600px;margin:0 auto;padding:14px 12px 60px}
+#feed{display:flex;gap:16px;align-items:flex-start}
+.col{flex:1;display:flex;flex-direction:column;gap:18px}
+.cover{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--chip)}
+.cover img{display:block;width:100%;height:auto}
+.txt{padding:18px 16px 20px;font:600 19px/1.2 Outfit,sans-serif;overflow-wrap:anywhere}
+.txt small{display:block;margin-top:10px;font:400 13.5px/1.45 Inter,sans-serif;opacity:.8}
+.web{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff}
+.web iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;transform:scale(var(--s,.2));pointer-events:none}
+.badge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);color:#111;font-size:12px;font-weight:600;padding:4px 9px;border-radius:12px}
+.pin h3{font-size:15px;font-weight:600;margin:8px 4px 2px;overflow-wrap:anywhere}
+.desc{margin:2px 4px;font-size:14px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.meta{margin:4px 6px;font-size:12.5px;color:var(--mute)}
+#status{text-align:center;color:var(--mute);padding:30px 10px}
+dialog{border:0;border-radius:24px;padding:0;background:var(--card);color:var(--ink);max-width:min(1000px,96vw);width:100%;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.zoom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:94vh;overflow:auto}
+.zoom .big{background:var(--chip);min-height:320px}.zoom .big img{width:100%;display:block}
+.zoom .big .txt{font-size:30px;padding:36px 30px}
+.zoom .big iframe{width:100%;height:78vh;border:0;background:#fff;display:block}
+.zoom .side{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.zoom h2{font-size:30px;overflow-wrap:anywhere}
+.zoom .desc{-webkit-line-clamp:unset;font-size:16px}
+.btn{border:0;border-radius:22px;padding:10px 16px;font-weight:600;min-height:44px;background:var(--chipon);color:var(--chiponink);text-decoration:none;display:inline-grid;place-items:center}
+.x{align-self:flex-end;border:0;background:var(--chip);width:44px;height:44px;border-radius:50%;font-size:18px}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:20px}
+@media(max-width:760px){.zoom{grid-template-columns:1fr}.logo span{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo"><i>c2</i><span>c2phi Docs</span></div>
+    <form class="search" id="sform" role="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></form>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <div id="status">Chargement…</div>
+  <div id="feed"></div>
+</main>
+<footer id="foot"></footer>
+<dialog id="dlg"></dialog>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe = u => typeof u === "string" && u.startsWith("https://") ? u : "#";
+const TL = {"application/vnd.google-apps.document":"Docs","application/vnd.google-apps.spreadsheet":"Sheets","application/vnd.google-apps.presentation":"Slides","text/html":"HTML","application/vnd.google-apps.form":"Forms"};
+const TC = {Docs:"#dbe7fd",Sheets:"#d7f0dd",Slides:"#fdeccc",HTML:"#ece0fb",Forms:"#e6dcf7",GitHub:"#ece0fb"};
+const lab = p => p.source === "github" ? "GitHub" : (TL[p.type] || "Doc");
+const fmt = t => t ? new Date(t).toLocaleDateString("fr-FR", {day:"numeric", month:"short", year:"numeric"}) : "";
+const noTab = s => String(s || "").replace(/^\s*(onglet|tab)\s*\d+\s*/i, "");
+function lum(c) { const d = document.createElement("div"); d.style.color = c; document.body.appendChild(d); const m = getComputedStyle(d).color.match(/\d+(\.\d+)?/g); d.remove(); if (!m) return 1; const [r, g, b] = m.map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; }
+let D = {pins: [], collections: {}}, col = "all", q = "", cols = [];
+const wro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty("--s", e.contentRect.width / 1280)));
+function cover(p, big) {
+  if (p.page) return big ? '<iframe sandbox="allow-scripts allow-popups" src="' + esc(p.page) + '" title="Aperçu"></iframe>' : '<div class="web"><iframe sandbox="allow-scripts" src="' + esc(p.page) + '" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>';
+  if (p.img) return '<img alt="" loading="lazy" src="' + esc(p.img) + '">';
+  const bg = p.color || TC[lab(p)]; const s = (p.desc || noTab(p.snippet)).slice(0, big ? 600 : 140);
+  return '<div class="txt" style="background:' + esc(bg) + ';color:' + (lum(bg) > .36 ? "#151515" : "#fff") + '">' + esc(p.title) + (s ? "<small>" + esc(s) + "</small>" : "") + "</div>";
+}
+function card(p) {
+  const a = document.createElement("article"); a.className = "pin";
+  a.innerHTML = '<div class="cover" style="background:' + esc(p.color || TC[lab(p)]) + '">' + cover(p) + '<span class="badge">' + lab(p) + "</span></div><h3>" + esc(p.title) + "</h3>" + (p.desc ? '<p class="desc">' + esc(p.desc) + "</p>" : "") + '<div class="meta">' + esc(fmt(p.modified)) + "</div>";
+  a.querySelector(".cover").onclick = () => zoom(p); a.querySelectorAll(".web").forEach(w => wro.observe(w)); return a;
+}
+function render() {
+  const n = Math.max(2, Math.min(7, Math.floor(($("#feed").clientWidth || innerWidth) / 240)));
+  const ql = q.toLowerCase();
+  const list = D.pins.filter(p => (col === "all" || p.boards.includes(col)) && (!ql || (p.title + " " + p.desc + " " + p.snippet).toLowerCase().includes(ql)));
+  $("#feed").innerHTML = ""; cols = Array.from({length: n}, () => { const c = document.createElement("div"); c.className = "col"; $("#feed").appendChild(c); return c; });
+  list.forEach(p => cols.reduce((a, b) => b.offsetHeight < a.offsetHeight ? b : a).appendChild(card(p)));
+  $("#status").hidden = !!list.length; $("#status").textContent = "Aucun document ne correspond.";
+}
+function zoom(p) {
+  const d = $("#dlg");
+  d.innerHTML = '<div class="zoom"><div class="big" style="background:' + esc(p.color || TC[lab(p)]) + '">' + cover(p, true) + '</div><div class="side"><button class="x" aria-label="Fermer">✕</button><h2>' + esc(p.title) + "</h2>" + (p.desc ? '<p class="desc">' + esc(p.desc) + "</p>" : "") + '<div class="meta">' + esc(lab(p)) + " · " + esc(fmt(p.modified)) + '</div><a class="btn" href="' + esc(safe(p.url)) + '" target="_blank" rel="noopener">Ouvrir le document</a></div></div>';
+  d.showModal(); d.querySelector(".x").onclick = () => d.close();
+}
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
+function chips() {
+  const cs = [["all", "Tout"], ...Object.entries(D.collections).sort((a, b) => (b[1].created || 0) - (a[1].created || 0)).map(([k, v]) => [k, v.name])];
+  $("#chips").innerHTML = cs.map(([k, v]) => '<button data-c="' + esc(k) + '" aria-pressed="' + (col === k) + '">' + esc(v) + "</button>").join("");
+}
+$("#chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; col = b.dataset.c; chips(); render(); };
+$("#sform").onsubmit = e => { e.preventDefault(); q = $("#q").value.trim(); render(); };
+$("#q").addEventListener("search", () => { q = $("#q").value.trim(); render(); });
+let lastN = 0; new ResizeObserver(() => { const n = Math.max(2, Math.min(7, Math.floor($("#feed").clientWidth / 240))); if (n !== lastN && D.pins.length) { lastN = n; render(); } }).observe($("#feed"));
+fetch("data/pins.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
+  D = d; chips(); render();
+  const w = d.wall; if (w?.value) { document.body.classList.add("wall"); document.body.style.background = (w.type === "image" ? "url(" + w.value + ") center/cover" : w.value) + " fixed";
+    if (w.type !== "image") { const cs = w.value.match(/#[0-9a-f]{3,8}\b/gi) || []; if (cs.length) { const L = cs.map(lum).reduce((a, b) => a + b, 0) / cs.length; const dk = L < .36; document.body.style.setProperty("--wink", dk ? "#f7f7f7" : "#111"); document.body.style.setProperty("--wmute", dk ? "#dcdcdc" : "#3d3d3d"); } } }
+  $("#foot").textContent = "c2phi Docs · mis à jour le " + fmt(d.updated);
+}).catch(() => { $("#status").textContent = "Impossible de charger les documents."; });
+}
+</script>
+</body>
+</html>

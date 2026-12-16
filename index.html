@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>c2phi Docs</title>
-<meta name="description" content="Cours, leçons et documents de philosophie de c2phi, présentés en mosaïque.">
+<title>C2phi · Classe 2 Philosophie</title>
+<meta name="description" content="C2phi (Classe 2 Philosophie) : la classe de philosophie en ligne. Un réseau de partage de documents de toutes sortes autour du cours, et même plus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -67,7 +67,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px}
 <body>
 <header>
   <div class="bar">
-    <div class="logo"><i>c2</i><span>c2phi Docs</span></div>
+    <div class="logo" title="C2phi · Classe 2 Philosophie : la classe en ligne"><i>c2</i><span>C2phi</span></div>
     <form class="search" id="sform" role="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher"></form>
   </div>
   <div class="chips" id="chips"></div>
@@ -144,7 +144,7 @@ fetch("data/pins.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
   D = d; chips(); render();
   const w = d.wall; if (w?.value) { document.body.classList.add("wall"); document.body.style.background = (w.type === "image" ? "url(" + w.value + ") center/cover" : w.value) + " fixed";
     if (w.type !== "image") { const cs = w.value.match(/#[0-9a-f]{3,8}\b/gi) || []; if (cs.length) { const L = cs.map(lum).reduce((a, b) => a + b, 0) / cs.length; const dk = L < .36; document.body.style.setProperty("--wink", dk ? "#f7f7f7" : "#111"); document.body.style.setProperty("--wmute", dk ? "#dcdcdc" : "#3d3d3d"); } } }
-  $("#foot").textContent = "c2phi Docs · mis à jour le " + fmt(d.updated);
+  $("#foot").textContent = "C2phi · Classe 2 Philosophie, la classe en ligne : documents du cours et bien plus · mis à jour le " + fmt(d.updated);
 }).catch(() => { $("#status").textContent = "Impossible de charger les documents."; });
 }
 </script>

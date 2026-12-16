@@ -52,6 +52,14 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .zoom .desc{-webkit-line-clamp:unset;font-size:16px}
 .btn{border:0;border-radius:22px;padding:10px 16px;font-weight:600;min-height:44px;background:var(--chipon);color:var(--chiponink);text-decoration:none;display:inline-grid;place-items:center}
 .x{align-self:flex-end;border:0;background:var(--chip);width:44px;height:44px;border-radius:50%;font-size:18px}
+#colls{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.coll h3{font-size:18px;margin:8px 4px 0}
+.stage{position:relative;isolation:isolate;aspect-ratio:4/5;overflow:hidden;border-radius:18px;container-type:inline-size;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);cursor:zoom-in}
+.citem{position:absolute;transform-origin:50% 50%}
+.citem img{display:block;width:100%;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ccard{aspect-ratio:3/4;border-radius:6px;padding:7%;font:600 4cqw/1.15 Outfit,sans-serif;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ctext{font:700 var(--fs,6cqw)/1.1 Outfit,sans-serif;text-align:center;white-space:pre-wrap}
+.zc{padding:18px}.zc .stage{max-height:84vh;margin:0 auto;cursor:default}
 footer{text-align:center;font-size:13px;color:var(--mute);padding:20px}
 @media(max-width:760px){.zoom{grid-template-columns:1fr}.logo span{display:none}}
 </style>
@@ -67,6 +75,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px}
 <main>
   <div id="status">Chargement…</div>
   <div id="feed"></div>
+  <div id="colls" hidden></div>
 </main>
 <footer id="foot"></footer>
 <dialog id="dlg"></dialog>
@@ -85,7 +94,7 @@ let D = {pins: [], collections: {}}, col = "all", q = "", cols = [];
 const wro = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty("--s", e.contentRect.width / 1280)));
 function cover(p, big) {
   if (p.page) return big ? '<iframe sandbox="allow-scripts allow-popups" src="' + esc(p.page) + '" title="Aperçu"></iframe>' : '<div class="web"><iframe sandbox="allow-scripts" src="' + esc(p.page) + '" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>';
-  if (p.img) return '<img alt="" loading="lazy" src="' + esc(p.img) + '">';
+  if (okImg(p.img)) return '<img alt="" loading="lazy" src="' + esc(okImg(p.img)) + '">';
   const bg = p.color || TC[lab(p)]; const s = (p.desc || noTab(p.snippet)).slice(0, big ? 600 : 140);
   return '<div class="txt" style="background:' + esc(bg) + ';color:' + (lum(bg) > .36 ? "#151515" : "#fff") + '">' + esc(p.title) + (s ? "<small>" + esc(s) + "</small>" : "") + "</div>";
 }
@@ -94,7 +103,22 @@ function card(p) {
   a.innerHTML = '<div class="cover" style="background:' + esc(p.color || TC[lab(p)]) + '">' + cover(p) + '<span class="badge">' + lab(p) + "</span></div><h3>" + esc(p.title) + "</h3>" + (p.desc ? '<p class="desc">' + esc(p.desc) + "</p>" : "") + '<div class="meta">' + esc(fmt(p.modified)) + "</div>";
   a.querySelector(".cover").onclick = () => zoom(p); a.querySelectorAll(".web").forEach(w => wro.observe(w)); return a;
 }
+const okImg = u => typeof u === "string" && (/^data:image\/(jpeg|png|webp);base64,/.test(u) || /^img\/[\w.-]+$/.test(u)) ? u : "";
+const okBg = b => typeof b === "string" && (CSS.supports("color", b) || /^linear-gradient\([#\w\s,%().-]+\)$/.test(b)) ? b : "#fff";
+const num = (x, d) => Number.isFinite(+x) ? +x : d;
+function stage(c) {
+  return '<div class="stage" style="background:' + esc(okBg(c.bg)) + '">' + (c.items || []).map(it => { const st = "left:" + num(it.x, 0) + "%;top:" + num(it.y, 0) + "%;width:" + num(it.w, 30) + "%;transform:rotate(" + num(it.rot, 0) + "deg);z-index:" + num(it.z, 1);
+    let inner; if (it.kind === "text") inner = '<div class="ctext" style="--fs:' + num(it.fs, 6) + 'cqw;color:' + esc(CSS.supports("color", it.color || "") ? it.color : "#111") + '">' + esc(it.text) + "</div>";
+    else if (okImg(it.img)) inner = '<img alt="' + esc(it.title) + '" src="' + esc(okImg(it.img)) + '">';
+    else { const bg = CSS.supports("color", it.cardColor || "") ? it.cardColor : "#dbe7fd"; inner = '<div class="ccard" style="background:' + esc(bg) + ";color:" + (lum(bg) > .36 ? "#151515" : "#fff") + '">' + esc(it.title) + "</div>"; }
+    return '<div class="citem" style="' + st + '">' + inner + "</div>"; }).join("") + "</div>";
+}
+function renderColls() {
+  const g = $("#colls"); g.innerHTML = ""; (D.collages || []).forEach(c => { const a = document.createElement("article"); a.className = "coll"; a.innerHTML = stage(c) + "<h3>" + esc(c.title) + "</h3>"; a.querySelector(".stage").onclick = () => { const d = $("#dlg"); d.innerHTML = '<div class="zc"><button class="x" aria-label="Fermer" style="float:right">✕</button><h2 style="margin:6px 0 14px">' + esc(c.title) + "</h2>" + stage(c) + "</div>"; d.showModal(); d.querySelector(".x").onclick = () => d.close(); }; g.appendChild(a); });
+}
 function render() {
+  const isC = col === "collages"; $("#colls").hidden = !isC; $("#feed").hidden = isC;
+  if (isC) { $("#status").hidden = true; renderColls(); return; }
   const n = Math.max(2, Math.min(7, Math.floor(($("#feed").clientWidth || innerWidth) / 240)));
   const ql = q.toLowerCase();
   const list = D.pins.filter(p => (col === "all" || p.boards.includes(col)) && (!ql || (p.title + " " + p.desc + " " + p.snippet).toLowerCase().includes(ql)));
@@ -109,7 +133,7 @@ function zoom(p) {
 }
 $("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) $("#dlg").close(); });
 function chips() {
-  const cs = [["all", "Tout"], ...Object.entries(D.collections).sort((a, b) => (b[1].created || 0) - (a[1].created || 0)).map(([k, v]) => [k, v.name])];
+  const cs = [["all", "Tout"], ...Object.entries(D.collections).sort((a, b) => (b[1].created || 0) - (a[1].created || 0)).map(([k, v]) => [k, v.name]), ...((D.collages || []).length ? [["collages", "Collages"]] : [])];
   $("#chips").innerHTML = cs.map(([k, v]) => '<button data-c="' + esc(k) + '" aria-pressed="' + (col === k) + '">' + esc(v) + "</button>").join("");
 }
 $("#chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; col = b.dataset.c; chips(); render(); };
